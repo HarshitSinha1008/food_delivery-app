@@ -70,6 +70,51 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                 ),
               ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Don\'t have an account?'),
+                  TextButton(
+                    onPressed: () {},
+                    child: const Text(
+                      'Sign Up',
+                      style: TextStyle(
+                        color: Colors.orange,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Center(
+                child: const Text(
+                  '----------or Sign In with----------',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // google
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: Colors.white,
+                    child: IconButton(onPressed: () {}, icon: const Icon(Icons.g_mobiledata),
+                    color: Colors.red,),
+                  ),
+                  const SizedBox(width: 20),
+                  // facebook
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: Colors.white,
+                    child: IconButton(onPressed: () {}, icon: const Icon(Icons.facebook),
+                    color: Colors.blue,),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
