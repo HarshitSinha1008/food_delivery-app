@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_order/screens/sign_in.dart';
 
 class GetStarted extends StatelessWidget {
   const GetStarted({super.key});
@@ -58,7 +59,14 @@ class GetStarted extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignInPage(),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
                     shape: RoundedRectangleBorder(
