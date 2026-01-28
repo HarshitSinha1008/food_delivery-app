@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_order/screens/menu.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -8,6 +9,8 @@ class SignInPage extends StatefulWidget {
 }
 
 class _SignInPageState extends State<SignInPage> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,6 +37,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               const SizedBox(height: 30),
               TextField(
+                controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
                   labelText: 'Email',
@@ -42,6 +46,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               const SizedBox(height: 20),
               TextField(
+                controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: 'Password',
@@ -53,7 +58,14 @@ class _SignInPageState extends State<SignInPage> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const MenuPage(),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
                     shape: RoundedRectangleBorder(
@@ -102,7 +114,7 @@ class _SignInPageState extends State<SignInPage> {
                   CircleAvatar(
                     radius: 24,
                     backgroundColor: Colors.white,
-                    child: IconButton(onPressed: () {}, icon: const Icon(Icons.g_mobiledata),
+                    child: IconButton(onPressed: () {}, icon: const Icon(Icons.g_translate),
                     color: Colors.red,),
                   ),
                   const SizedBox(width: 20),
