@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:food_order/models/food_item.dart';
+import 'package:food_order/widgets/food_item.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -32,23 +34,12 @@ class MenuPage extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: ListView.builder(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Text(
-                  'The Food You Love Is Here',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 25,
-                  ),
-                ),
-              ),
-            ],
-          ),
+          itemCount: foodItems.length,
+          itemBuilder: (context, index) {
+            return FoodCard(food: foodItems[index]);
+          },
         ),
       ),
     );
