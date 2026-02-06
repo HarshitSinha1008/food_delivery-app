@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:food_order/models/food_item.dart';
 import 'package:food_order/widgets/food_item.dart';
+import 'package:food_order/screens/cart.dart';
+
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -19,21 +21,32 @@ class MenuPage extends StatelessWidget {
             fontSize: 30,
           ),
         ),
-        flexibleSpace: const Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            SizedBox(height: 5),
-            Divider(
-              color: Colors.black,
-              height: 1,
-              thickness: 1,
-              indent: 20,
-              endIndent: 20,
-            ),
-          ],
+      actions: [
+        IconButton(
+        icon: const Icon(
+          Icons.shopping_cart,
+          color: Colors.black,
         ),
+        onPressed: () {
+          Navigator.push(
+            context,
+          MaterialPageRoute(
+            builder: (context) => const CartPage(),
+          ),
+        );
+      },
+    ),
+  ],
+
+),
+body: SafeArea(
+  child: Column(
+    children: [
+      const Divider(
+        thickness: 1,
+        height: 1,
       ),
-      body: SafeArea(
+      Expanded(
         child: ListView.builder(
           padding: const EdgeInsets.all(24),
           itemCount: foodItems.length,
@@ -42,6 +55,12 @@ class MenuPage extends StatelessWidget {
           },
         ),
       ),
-    );
+    ],
+  ),
+),
+);
+
+
+
   }
 }

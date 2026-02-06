@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/food_item.dart';
+import '../providers/cart_provider.dart';
+import '../models/cart_item.dart';
+import 'package:provider/provider.dart';
 
 class FoodCard extends StatefulWidget {
   final FoodItem food;
@@ -11,10 +14,18 @@ class FoodCard extends StatefulWidget {
 }
 
 class _FoodCardState extends State<FoodCard> {
-  int quantity = 0;
 
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
+
+  final cartItem = cart.items.firstWhere(
+    (item) => item.food.id == widget.food.id,
+    orElse: () => CartItem(food: widget.food, quantity: 0),
+  );
+
+  final quantity = cartItem.quantity;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
@@ -71,9 +82,7 @@ class _FoodCardState extends State<FoodCard> {
     IconButton(
       icon: const Icon(Icons.add_circle, color: Colors.orange),
       onPressed: () {
-        setState(() {
-          quantity++;
-        });
+        cart.addItem(widget.food);
       },
     ),
 
@@ -89,9 +98,7 @@ class _FoodCardState extends State<FoodCard> {
       icon: const Icon(Icons.remove_circle, color: Colors.orange),
       onPressed: () {
         if (quantity > 0) {
-          setState(() {
-            quantity--;
-          });
+          cart.decreaseQuantity(cartItem);
         }
       },
     ),
